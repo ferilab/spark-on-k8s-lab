@@ -1,0 +1,20 @@
+# Template for Spark driver (example). When submitting a Spark job to K8s the spark operator or spark-submit generates driver/executor pods.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: spark-driver-example
+  namespace: spark
+spec:
+  serviceAccountName: spark
+  containers:
+    - name: spark-driver
+      image: spark:local
+      imagePullPolicy: IfNotPresent
+      args: ["/opt/app/jobs/wordcount.py"]
+      resources:
+        requests:
+          memory: "512Mi"
+          cpu: "500m"
+        limits:
+          memory: "1Gi"
+          cpu: "1"

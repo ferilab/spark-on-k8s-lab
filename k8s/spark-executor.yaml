@@ -1,0 +1,16 @@
+
+# Executor template (informational). Executors are typically spawned by the driver when using spark-submit to the K8s API.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: spark-executor-example
+  namespace: spark
+spec:
+  containers:
+    - name: spark-executor
+      image: <your-registry>/spark:latest
+      imagePullPolicy: IfNotPresent
+      resources:
+        requests:
+          memory: "512Mi"
+          cpu: "500m"

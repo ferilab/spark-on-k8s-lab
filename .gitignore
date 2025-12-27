@@ -1,0 +1,21 @@
+
+# Python
+__pycache__/
+*.pyc
+
+
+# Jupyter
+.ipynb_checkpoints/
+
+
+# Docker
+*.tar
+
+
+# Local env
+venv/
+.env
+
+
+# macOS
+.DS_Store
